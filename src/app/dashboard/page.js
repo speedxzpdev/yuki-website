@@ -1,7 +1,5 @@
 'use client';
 import { useState, useEffect } from 'react'
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
 import  api  from "../../services/api.js";
 import { useRouter } from "next/navigation";
 import Head from "next/head";
