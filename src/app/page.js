@@ -1,66 +1,75 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import { useState } from 'react'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import  api  from "../services/api.js";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+ const [token, setToken] = useState("");
+ const [erro, setErro] = useState("");
+ const router = useRouter();
+
+const buttonEntrar = async () => {
+try {
+const res = await api.post("/user/login", { token: token, });
+
+router.push('/dashboard');
+console.log(res);
+
+}
+catch(err) {
+if(err?.response?.status === 400) {
+setErro("Token inválido. Tenta denovo porra!");
+}
+else {
+setErro("erro no servidor interno. Meu deus como meu dev é preguiçoso!");
+}
+
+console.log(err);
+}
+
+}
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    
+    <>
+      <div className="vh-100 d-flex justify-content-center align-items-center  bg-black">
+
+
+<div className=" card p-4 shadow bg-dark text-light" style={{ width: "300px"}}>
+
+<h4 className="text-center mb-3">Bem vindo</h4>
+<p className="text-center mb-2">Para pegar seu token use o comando /gerartoken para gerar seu token!</p>
+
+<input className="form-control bg-secondary text-light " type="text" placeholder="digite o seu token!" value={token} onChange={(e) => setToken(e.target.value)}></input>
+
+{erro && (
+<p className="text-danger mt-2">{erro}</p>
+)}
+
+<button className="btn btn-primary btn-sm" onClick={buttonEntrar}>Entrar</button>
+
+<div>
+
+<a href="https://chat.whatsapp.com/IbVzNXRCH2X8Oim6B4wKnP?mode=gi_t" className="me-2">
+<i className="bi bi-whatsapp"></i>
+</a>
+
+<a href="https://github.com/speedxzpdev">
+<i className="bi bi-github"></i>
+</a>
+
+
+</div>
+
+</div>
+
+
+
+
+
+</div>
+    </>
   );
 }
